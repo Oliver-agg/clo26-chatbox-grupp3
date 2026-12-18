@@ -22,6 +22,16 @@ public class OpenRouterResponseParserTests
 
     // De fyra formerna står i UPPGIFT.md. Skriv ett test för var och en, plus två egna: inte JSON, och tom text.
     // TODO: openrouter_error_401.json  (fel före något hänt: statuskod som inte är 200)
+    [Fact]
+    public void Parse_ErrorWithStatus200_ThrowsChatException()
+    {
+        // Arrange
+        string body = TestFiles.Read("openrouter_error_200.json");
+
+        // Act & Assert
+        Assert.Throws<ChatException>(() =>
+            OpenRouterResponseParser.Parse(200, body));
+    }
     // TODO: openrouter_error_200.json  (statuskod 200, men en "error" högst upp och inga "choices")
     // TODO: openrouter_error_mid.json  (halva svaret kom, finish_reason "error"). Ska det bli ett svar eller ett fel? Besluta och motivera i README.
     // TODO: något som inte är JSON alls, och ett svar med tom text
