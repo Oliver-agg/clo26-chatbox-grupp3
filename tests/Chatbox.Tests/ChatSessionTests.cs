@@ -46,8 +46,6 @@ public class ChatSessionTests
                 h[2] == ChatMessage.User("Vad heter jag?")),
             Arg.Any<CancellationToken>());
     }
-
-    // TODO slice 3: andra frågan skickar med BÅDE första frågan, första svaret och den nya frågan.
     //   Tips: kontrollera argumentet med client.Received().SendAsync(Arg.Is<IReadOnlyList<ChatMessage>>(h => ...), ...)
     //   eller använd FakeChatClient och läs LastHistory.
     // TODO slice 4: de inbakade fakta finns först i historiken, redan vid första frågan.
