@@ -28,9 +28,11 @@ Varje person har **en roll per sprint**, och ingen har samma roll i båda sprint
 
 (Har ni tre eller fem personer: dela eller slå ihop rollerna. Alla utvecklar kod oavsett roll, och alla committar.)
 
+| Namn | Roll sprint 1 | Roll sprint 2 |
+|--------|--------------|--------------|
 | Oliver | Scrum Master | Git-ansvarig |
 | Philip | Git-ansvarig | Dokumentationsansvarig |
-| David | Dokumentationsansvarig | Testansvarig |
+| David  | Dokumentationsansvarig | Testansvarig |
 | Murtaza | Testansvarig | Scrum Master |
 
 ## Daily scrum: planeringen

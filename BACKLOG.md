@@ -9,7 +9,7 @@ Vi arbetar i prioritetsordning. Estimaten är förslag i persontimmar inklusive 
 | ID | Story | Estimat | Status | Sprint | Ansvarig |
 |----|-------|---------|--------|--------|----------|
 | US-1 | Få tydliga felmeddelanden | 6 h | Att göra | 1 | |
-| US-2 | Fortsätta ett samtal | 5 h | Att göra | 1 | |
+| US-2 | Fortsätta ett samtal | 5 h | Granskning | 1 | Oliver |
 | US-3 | Fråga om tomtens verkstad | 2 h | Att göra | 2 | |
 | US-4 | Prata med tomten | 2 h | Att göra | 2 | |
 | US-5 | Börja om, spara och ladda samtal | 6 h | Att göra | 2 | |
