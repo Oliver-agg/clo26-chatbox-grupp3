@@ -3,7 +3,7 @@
 ## Grupp
 
 - **Gruppnamn:** Grupp 3 Chatbox
-- **Leverantör ni främst använder:** Ej beslutad
+- **Leverantör ni främst använder:** OpenRouter
 - **Kanban-verktyg och länk:** [GitHub Projects – Grupp 3 Chatbox](https://github.com/users/Oliver-agg/projects/4/views/1)
 - **Inbjudan till `marcusjobb` bekräftad:** [x] ja
 
