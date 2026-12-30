@@ -17,7 +17,8 @@ Numrera i ordning: `P1`, `P2`, `P3`.
 
 | ID | Datum | Typ | Vem hittade | Vad hände (steg för steg) | Förväntat | Status | Hur löstes det (commit eller PR) | Test som skyddar |
 |----|-------|-----|-------------|---------------------------|-----------|--------|----------------------------------|------------------|
-| P1 | | | | | | öppen / löst / accepterat | | |
+| P1 | 2026-12-25 | Bugg | Oliver | En fråga som gav fel (till exempel 429) låg kvar i historiken utan svar och skickades med i nästa fråga | Den misslyckade frågan ska inte följa med | löst | Frågan sparas först när svaret kommit (PR #36) | AskAsync_AfterFailedQuestion_LeavesFailedQuestionOutOfHistory |
+| P2 | 2026-12-25 | Krångel | Oliver | PR #36 för feature/us2-minne öppnades 18 dec men granskades inte, och branchen blev äldre än två dagar | En PR mergas inom ett dygn | löst | main mergades in i branchen 25 dec och PR:en uppdaterades och skickades för granskning igen | Inget test, det gäller arbetssättet |
 
 **Test som skyddar:** när ni fixat en bugg ska ett test bevisa att den inte kommer tillbaka. Skriv testets namn här.
 
