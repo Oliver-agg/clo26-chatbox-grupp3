@@ -24,5 +24,25 @@ public class OpenRouterResponseParserTests
     // TODO: openrouter_error_401.json  (fel före något hänt: statuskod som inte är 200)
     // TODO: openrouter_error_200.json  (statuskod 200, men en "error" högst upp och inga "choices")
     // TODO: openrouter_error_mid.json  (halva svaret kom, finish_reason "error"). Ska det bli ett svar eller ett fel? Besluta och motivera i README.
-    // TODO: något som inte är JSON alls, och ett svar med tom text
+    
+    [Fact]
+    public void Parse_NotJson_ThrowsChatException()
+    {
+        // Arrange
+        string body = "<html>Server error</html>";
+
+        // Act & Assert
+        Assert.Throws<ChatException>(() =>
+            OpenRouterResponseParser.Parse(200, body));
+    }
+    [Fact]
+    public void Parse_EmptyText_ThrowsChatException()
+    {
+        // Arrange
+        string body = TestFiles.Read("openrouter_empty_text.json");
+
+        // Act & Assert
+        Assert.Throws<ChatException>(() =>
+            OpenRouterResponseParser.Parse(200, body));
+    }
 }
