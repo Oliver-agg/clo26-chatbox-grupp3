@@ -5,6 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
+    <UserSecretsId>f9e82ad3-b17c-4eba-9ac5-d17c986a4472</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
