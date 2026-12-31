@@ -17,10 +17,18 @@ public static class OpenRouterResponseParser
     public static ChatReply Parse(int statusCode, string body)
     {
         using JsonDocument document = JsonDocument.Parse(body);
+        if (document.RootElement.TryGetProperty("error", out _))
+        {
+            throw new ChatException("Ett fel uppstod hos AI-leverantören.");
+        }
         JsonElement choice = document.RootElement.GetProperty("choices")[0];
 
         string text = choice.GetProperty("message").GetProperty("content").GetString()!;
         string? finishReason = choice.GetProperty("finish_reason").GetString();
+        if (finishReason == "error")
+        {
+            throw new ChatException("Tomtens svar avbröts. Försök igen.");
+        }
         return new ChatReply(text.Trim(), finishReason);
     }
 }
