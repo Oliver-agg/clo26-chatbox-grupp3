@@ -39,7 +39,9 @@ public sealed class ChatSession
         KeepOnlyLatestExchanges();
         return reply;
     }
-
+    public void StartNewConversation()
+    {
+    }
     private void KeepOnlyLatestExchanges()
     {
         int maxMessages = MaxExchanges * MessagesPerExchange;
