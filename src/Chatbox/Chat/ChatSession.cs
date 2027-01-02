@@ -39,7 +39,10 @@ public sealed class ChatSession
         KeepOnlyLatestExchanges();
         return reply;
     }
-
+    public void StartNewConversation()
+    {
+        _history.Clear();
+    }
     private void KeepOnlyLatestExchanges()
     {
         int maxMessages = MaxExchanges * MessagesPerExchange;

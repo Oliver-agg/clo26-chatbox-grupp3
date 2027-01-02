@@ -104,7 +104,31 @@ public class ChatSessionTests
             Arg.Is<IReadOnlyList<ChatMessage>>(h => h.SequenceEqual(expected)),
             Arg.Any<CancellationToken>());
     }
+    [Fact]
+    public async Task StartNewConversation_ClearsPreviousHistory()
+    {
+        // Arrange
+        IChatClient client = Substitute.For<IChatClient>();
+        client.SendAsync(Arg.Any<IReadOnlyList<ChatMessage>>(),
+                         Arg.Any<CancellationToken>())
+              .Returns(new ChatReply("Hej David!"),
+                       new ChatReply("Ho ho ho!"));
 
+        var session = new ChatSession(client);
+
+        await session.AskAsync("Jag heter David");
+
+        // Act
+        session.StartNewConversation();
+        await session.AskAsync("Hej tomten");
+
+        // Assert
+        await client.Received(1).SendAsync(
+            Arg.Is<IReadOnlyList<ChatMessage>>(h =>
+                h.Count == 1 &&
+                h[0] == ChatMessage.User("Hej tomten")),
+            Arg.Any<CancellationToken>());
+    }
     // TODO slice 4: de inbakade fakta finns först i historiken, redan vid första frågan.
     // TODO slice 5: tomteprompten finns först i historiken.
 }
