@@ -12,13 +12,24 @@ IConfiguration config = new ConfigurationBuilder()
 IChatClient client = CreateClient(config);
 var session = new ChatSession(client);
 
-Console.WriteLine("Tomtens automagiska chatbox. Skriv 'sluta' för att avsluta.");
+Console.WriteLine("Tomtens automagiska chatbox.");
+Console.WriteLine("Skriv '/ny' för att starta ett nytt samtal.");
+Console.WriteLine("Skriv 'sluta' för att avsluta.");
+
 while (true)
 {
     Console.Write("Du: ");
     string? input = Console.ReadLine();
+
     if (input is null || input.Trim().Equals("sluta", StringComparison.OrdinalIgnoreCase)) break;
     if (string.IsNullOrWhiteSpace(input)) continue;
+
+    if (input.Trim().Equals("/ny", StringComparison.OrdinalIgnoreCase))
+    {
+        session.StartNewConversation();
+        Console.WriteLine("Ett nytt samtal har startats.");
+        continue;
+    }
 
     try
     {
